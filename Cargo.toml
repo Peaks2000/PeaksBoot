@@ -1,6 +1,7 @@
 [package]
 name = "peaksboot"
 version = "0.1.0"
+license = "BSD-2-Clause"
 edition = "2024"
 rust-version = "1.95"
 
