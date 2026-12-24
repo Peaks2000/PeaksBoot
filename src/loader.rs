@@ -26,7 +26,7 @@ pub const NAMES: [&str; 3] = ["Darwin", "FreeBSD", "Linux"];
 const PATHS: [&[&str]; 3] = [
     &[
         r"\EFI\Darwin\boot.efi",
-        r"\EFI\PureDarwin\boot.efi",
+        r"\EFI\DINU\boot.efi",
         r"\System\Library\CoreServices\boot.efi",
     ],
     &[r"\EFI\FreeBSD\loader.efi", r"\boot\loader.efi"],
@@ -62,10 +62,6 @@ fn open(root: &mut Directory, path: &str) -> Option<FileHandle> {
 // firmware still loads and authenticates the selected executable.
 fn removable(root: &mut Directory) -> Option<usize> {
     let mut file = open(root, FALLBACK)?.into_regular_file()?;
-    if open(root, r"\EFI\BOOT\kernel").is_some() && open(root, r"\EFI\BOOT\bootargs.txt").is_some()
-    {
-        return Some(0);
-    }
     let mut bytes = vec![0; 1024 * 1024];
     let n = file.read(&mut bytes).ok()?;
     let signature = b"FreeBSD/amd64 EFI loader, Revision ";

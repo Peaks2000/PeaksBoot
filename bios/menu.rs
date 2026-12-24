@@ -37,7 +37,7 @@ fn inspect(drive: u8) -> Option<&'static [u8]> {
     // Hints for display only. Always load the selected disk's own MBR.
     let has = |tag: &[u8]| sector[..440].windows(tag.len()).any(|s| s == tag);
     let kind = |id| (0..4).any(|i| sector[450 + i * 16] == id);
-    Some(if has(b"xnu-loader") || kind(0xaf) {
+    Some(if kind(0xaf) {
         b"Darwin"
     } else if kind(0xa5) {
         b"FreeBSD"
