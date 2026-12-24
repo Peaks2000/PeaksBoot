@@ -26,7 +26,7 @@ pub const NAMES: [&str; 3] = ["Darwin", "FreeBSD", "Linux"];
 const PATHS: [&[&str]; 3] = [
     &[
         r"\EFI\Darwin\boot.efi",
-        r"\EFI\DINU\boot.efi",
+        r"\EFI\DNU\boot.efi",
         r"\System\Library\CoreServices\boot.efi",
     ],
     &[r"\EFI\FreeBSD\loader.efi", r"\boot\loader.efi"],
