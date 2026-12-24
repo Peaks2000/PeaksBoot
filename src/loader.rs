@@ -28,7 +28,6 @@ const PATHS: [&[&str]; 3] = [
         r"\EFI\Darwin\boot.efi",
         r"\EFI\PureDarwin\boot.efi",
         r"\System\Library\CoreServices\boot.efi",
-        r"\EFI\OC\OpenCore.efi",
     ],
     &[r"\EFI\FreeBSD\loader.efi", r"\boot\loader.efi"],
     &[
