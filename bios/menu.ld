@@ -1,3 +1,6 @@
+/* Copyright (c) 2026, Finn O'Brien */
+/* SPDX-License-Identifier: BSD-2-Clause */
+
 OUTPUT_FORMAT(binary)
 ENTRY(_start)
 SECTIONS {

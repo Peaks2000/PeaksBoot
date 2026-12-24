@@ -1,3 +1,6 @@
+# Copyright (c) 2026, Finn O'Brien
+# SPDX-License-Identifier: BSD-2-Clause
+
 # Loaded by the BIOS at physical address 0x7c00. Read the menu from the
 # post-MBR gap of our own disk. The FAT partition starts at sector 2048.
 .include "bios/disk.inc"

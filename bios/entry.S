@@ -1,3 +1,6 @@
+# Copyright (c) 2026, Finn O'Brien
+# SPDX-License-Identifier: BSD-2-Clause
+
 # 32-bit C calling convention in real mode. The stack and all pointers
 # stay inside the first 64 KiB. The destination MBR owns 0x7c00.
 .include "bios/disk.inc"
