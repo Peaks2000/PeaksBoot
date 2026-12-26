@@ -41,6 +41,8 @@ fn menu() -> uefi::Result {
         .unwrap_or(0);
     let mut message = None;
     loop {
+        let count = if entries[3].is_empty() { 3 } else { 4 };
+        selected = selected.min(count - 1);
         let choices = &entries[selected];
         system::with_stdout(|out| {
             let mode = out.current_mode().ok().flatten();
@@ -54,7 +56,7 @@ fn menu() -> uefi::Result {
             let _ = out.set_cursor_position(x, y);
             let _ = out.set_color(LightCyan, Black);
             let _ = write!(out, r"  /\_/\   PeaksBoot");
-            for (i, list) in entries.iter().enumerate() {
+            for (i, list) in entries[..count].iter().enumerate() {
                 let active = i == selected;
                 let _ = out.set_cursor_position(x, y + 3 + i * 2);
                 let _ = match (active, list.is_empty()) {
@@ -92,11 +94,12 @@ fn menu() -> uefi::Result {
         message = None;
         match key()? {
             Key::Special(ScanCode::ESCAPE) => return Ok(()),
-            Key::Special(ScanCode::UP) => selected = (selected + 2) % 3,
-            Key::Special(ScanCode::DOWN) => selected = (selected + 1) % 3,
+            Key::Special(ScanCode::UP) => selected = (selected + count - 1) % count,
+            Key::Special(ScanCode::DOWN) => selected = (selected + 1) % count,
             Key::Special(ScanCode::LEFT) if choices.len() > 1 => entries[selected].rotate_right(1),
             Key::Special(ScanCode::RIGHT) if choices.len() > 1 => entries[selected].rotate_left(1),
             Key::Printable(c) => match char::from(c) {
+                '4' if count == 4 => selected = 3,
                 'r' | 'R' => entries = loader::scan(),
                 '1'..='3' => selected = char::from(c) as usize - '1' as usize,
                 '\r' | '\n' => {

@@ -25,8 +25,8 @@ use uefi::{
     },
 };
 
-pub const NAMES: [&str; 3] = ["Darwin", "FreeBSD", "Linux"];
-const PATHS: [&[&str]; 3] = [
+pub const NAMES: [&str; 4] = ["Darwin", "FreeBSD", "Linux", "Jam preview"];
+const PATHS: [&[&str]; 4] = [
     &[
         r"\EFI\Darwin\boot.efi",
         r"\EFI\DNU\boot.efi",
@@ -43,6 +43,7 @@ const PATHS: [&[&str]; 3] = [
         r"\EFI\fedora\grubx64.efi",
         r"\EFI\debian\grubx64.efi",
     ],
+    &[r"\EFI\Jam\boot.efi"],
 ];
 const FALLBACK: &str = r"\EFI\BOOT\BOOTX64.EFI";
 
@@ -87,8 +88,8 @@ fn current_image() -> Option<(Handle, String)> {
     Some((device, path))
 }
 
-pub fn scan() -> [Vec<Target>; 3] {
-    let mut entries = [Vec::new(), Vec::new(), Vec::new()];
+pub fn scan() -> [Vec<Target>; 4] {
+    let mut entries = core::array::from_fn::<_, 4, _>(|_| Vec::new());
     let own = current_image();
     let mut devices = boot::find_handles::<SimpleFileSystem>().unwrap_or_default();
     devices.sort_by_key(|&device| own.as_ref().is_none_or(|(d, _)| *d != device));
